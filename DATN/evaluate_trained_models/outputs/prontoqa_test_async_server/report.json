@@ -1,0 +1,16 @@
+{
+  "task": "prontoqa",
+  "data": "D:\\DATN\\dataset\\data\\prontoqa\\prontoqa_full_benchmark.json",
+  "split": "test_benchmark",
+  "model": "hai1710/Deepseek-Distill-7B-ProofWriter-sft",
+  "server_base_url": "https://my-container-q5964md8-8000.serverless.fptcloud.jp/v1",
+  "total": 2800,
+  "correct": 2354,
+  "invalid": 152,
+  "accuracy": 0.8407142857142857,
+  "runtime_sec": 133.02,
+  "batch_size": 512,
+  "concurrent_requests": 128,
+  "max_new_tokens": 512,
+  "prediction_file": "D:\\DATN\\evaluate_trained_models\\outputs\\prontoqa_test_async_server\\predictions.jsonl"
+}

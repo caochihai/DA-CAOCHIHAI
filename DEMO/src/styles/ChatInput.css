@@ -1,0 +1,74 @@
+.chat-input-form {
+  padding: 16px 32px 18px;
+  background: rgba(255, 255, 255, 0.9);
+  border-top: 1px solid rgba(211, 220, 229, 0.86);
+  backdrop-filter: blur(14px);
+}
+
+.input-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+textarea {
+  flex: 1;
+  min-height: 52px;
+  max-height: 150px;
+  padding: 14px 15px;
+  border: 1px solid #d0dae4;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 15px;
+  line-height: 1.55;
+  outline: none;
+  box-shadow: 0 10px 24px rgba(71, 85, 105, 0.05);
+}
+
+textarea::placeholder {
+  color: #9ca3af;
+}
+
+textarea:focus {
+  border-color: #6f879f;
+  box-shadow: 0 0 0 3px rgba(111, 135, 159, 0.16), 0 12px 28px rgba(71, 85, 105, 0.06);
+}
+
+textarea:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.send-button {
+  display: grid;
+  min-width: 78px;
+  height: 52px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: #4f6d88;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.send-button:hover:not(:disabled) {
+  background: #415d76;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.send-button:disabled {
+  background: #d6dee7;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .chat-input-form {
+    padding: 12px 14px;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "task": "prontoqa",
+  "method": "baseline_sequential",
+  "model": "gpt-5.4-nano",
+  "data": "D:\\DATN\\dataset\\data\\prontoqa\\prontoqa_full_benchmark.json",
+  "total": 2800,
+  "completed": 2800,
+  "correct": 2507,
+  "invalid": 0,
+  "accuracy": 0.8953571428571429,
+  "prediction_file": "D:\\DATN\\gpt-54nano\\outputs\\prontoqa_predictions.jsonl"
+}

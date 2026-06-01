@@ -1,0 +1,12 @@
+{
+  "task": "prontoqa",
+  "method": "cot_sequential",
+  "model": "gpt-5.4-nano",
+  "data": "D:\\DATN\\dataset\\data\\prontoqa\\prontoqa_full_benchmark.json",
+  "total": 2800,
+  "completed": 2800,
+  "correct": 2455,
+  "invalid": 1,
+  "accuracy": 0.8767857142857143,
+  "prediction_file": "D:\\DATN\\gpt-54nano\\outputs_gpt54nano_cot\\prontoqa_cot_predictions.jsonl"
+}

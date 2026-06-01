@@ -1,0 +1,143 @@
+.chat-area {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: transparent;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 78px;
+  padding: 16px 32px;
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(211, 220, 229, 0.86);
+  backdrop-filter: blur(14px);
+}
+
+.chat-title-group {
+  min-width: 0;
+  flex: 1;
+}
+
+.chat-header h1 {
+  color: #111827;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.chat-header p {
+  margin-top: 3px;
+  color: #6b7b8d;
+  font-size: 13px;
+}
+
+.chat-status {
+  display: inline-flex;
+  min-width: 96px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #d5dfeb;
+  border-radius: 999px;
+  background: #f7fafc;
+  color: #53657a;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.chat-status.thinking {
+  border-color: #d6c1a4;
+  background: #fff9ef;
+  color: #8a6538;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #8da0b3;
+}
+
+.chat-status.thinking .status-dot {
+  background: #c49455;
+  animation: status-pulse 1s ease-in-out infinite;
+}
+
+.chat-progress {
+  position: relative;
+  height: 3px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.chat-progress span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 36%;
+  transform: translateX(-110%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4f6d88, #c49455);
+}
+
+.chat-progress.active span {
+  animation: progress-sweep 1.2s ease-in-out infinite;
+}
+
+.mobile-menu-btn {
+  display: none;
+  min-width: 58px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #edf2f7;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.messages-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  padding: 30px 32px;
+}
+
+@media (max-width: 767px) {
+  .chat-header {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .messages-container {
+    padding: 18px 14px;
+  }
+
+  .chat-status {
+    min-width: 86px;
+    height: 32px;
+  }
+}
+
+@keyframes progress-sweep {
+  to {
+    transform: translateX(290%);
+  }
+}
+
+@keyframes status-pulse {
+  50% {
+    opacity: 0.42;
+  }
+}

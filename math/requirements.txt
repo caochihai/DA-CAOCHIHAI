@@ -1,0 +1,11 @@
+datasets
+pandas
+matplotlib
+jupyter
+notebook
+kagglehub
+pyarrow
+transformers
+tqdm
+vllm
+nest_asyncio

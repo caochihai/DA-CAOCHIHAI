@@ -1,0 +1,48 @@
+{
+  "input_train_jsonl": "D:\\DATN\\traning_data\\game24\\train_game24_mixed_7k.jsonl",
+  "input_dev_jsonl": "D:\\DATN\\traning_data\\game24\\dev_game24_mixed_459.jsonl",
+  "output_train_jsonl": "D:\\DATN\\traning_data\\game24\\stage1_train_3k.jsonl",
+  "output_dev_jsonl": "D:\\DATN\\traning_data\\game24\\stage1_dev_300.jsonl",
+  "target_train_samples": 3000,
+  "target_dev_samples": 300,
+  "train_stats": {
+    "raw_records": 7105,
+    "valid_records": 7105,
+    "invalid_removed": 0,
+    "exact_trace_duplicates_removed": 0,
+    "canonical_duplicates_removed": 4900,
+    "canonical_supplement_added": 795,
+    "clean_pool": 3000
+  },
+  "dev_stats": {
+    "raw_records": 459,
+    "valid_records": 459,
+    "invalid_removed": 0,
+    "exact_trace_duplicates_removed": 0,
+    "canonical_duplicates_removed": 300,
+    "canonical_supplement_added": 141,
+    "clean_pool": 300
+  },
+  "train_samples": 3000,
+  "dev_samples": 300,
+  "train_difficulty_distribution": {
+    "medium": 1080,
+    "hard": 949,
+    "easy": 731,
+    "very_hard": 240
+  },
+  "dev_difficulty_distribution": {
+    "medium": 123,
+    "hard": 92,
+    "easy": 61,
+    "very_hard": 24
+  },
+  "train_source_distribution": {
+    "Search": 1797,
+    "CoT": 1203
+  },
+  "dev_source_distribution": {
+    "CoT": 155,
+    "Search": 145
+  }
+}

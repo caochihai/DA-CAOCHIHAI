@@ -1,0 +1,36 @@
+{
+  "raw_correct_rows": 31151,
+  "valid_correct_traces": 31151,
+  "raw_failed_rows_metadata": 733537,
+  "exact_trace_duplicates_removed": 17464,
+  "canonical_duplicates_removed": 10547,
+  "canonical_supplement_added": 1860,
+  "clean_pool": 5000,
+  "train_samples": 3000,
+  "dev_samples": 300,
+  "train_unique_puzzles": 624,
+  "dev_unique_puzzles": 38,
+  "train_difficulty": {
+    "medium": 1200,
+    "hard": 900,
+    "easy": 600,
+    "very_hard": 300
+  },
+  "dev_difficulty": {
+    "medium": 102,
+    "hard": 98,
+    "easy": 60,
+    "very_hard": 40
+  },
+  "train_source": {
+    "CoT": 1557,
+    "BFS": 1404,
+    "MCTS": 39
+  },
+  "dev_source": {
+    "CoT": 179,
+    "BFS": 121
+  },
+  "train_out": "D:\\DATN\\traning_data\\game24\\stage2_train_3k.jsonl",
+  "dev_out": "D:\\DATN\\traning_data\\game24\\stage2_dev_300.jsonl"
+}

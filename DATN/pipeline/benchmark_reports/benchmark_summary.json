@@ -1,0 +1,320 @@
+{
+  "output_root": "D:\\DATN\\pipeline_outputs",
+  "num_files": 10,
+  "summaries": [
+    {
+      "dataset": "game24",
+      "model": "game24-DeepSeek-R1-Distill-Qwen-7B",
+      "method": "baseline",
+      "file": "D:\\DATN\\pipeline_outputs\\game24-DeepSeek-R1-Distill-Qwen-7B\\game24_eval_baseline\\game24_7b_baseline_results.json",
+      "total": 653,
+      "scored": 653,
+      "correct": 131,
+      "accuracy": 0.2006125574272588,
+      "avg_time": 50.26173047473201,
+      "median_time": 6.22,
+      "avg_proof_accuracy": null,
+      "answer_tag_rate": 0.7105666156202144,
+      "truncated_rate": 0.27411944869831545,
+      "status": {
+        "completed": 653
+      }
+    },
+    {
+      "dataset": "game24",
+      "model": "game24-DeepSeek-R1-Distill-Qwen-7B",
+      "method": "cot",
+      "file": "D:\\DATN\\pipeline_outputs\\game24-DeepSeek-R1-Distill-Qwen-7B\\game24_eval_CoT\\game24_7b_cot_results.json",
+      "total": 653,
+      "scored": 653,
+      "correct": 176,
+      "accuracy": 0.26952526799387444,
+      "avg_time": 71.41548238897396,
+      "median_time": 16.42,
+      "avg_proof_accuracy": null,
+      "answer_tag_rate": 0.6094946401225115,
+      "truncated_rate": 0.38131699846860645,
+      "status": {
+        "completed": 653
+      }
+    },
+    {
+      "dataset": "game24",
+      "model": "game24-DeepSeek-R1-Distill-Qwen-7B",
+      "method": "tot",
+      "file": "D:\\DATN\\pipeline_outputs\\game24-DeepSeek-R1-Distill-Qwen-7B\\game24_eval_ToT\\game24_7b_tot_results.json",
+      "total": 653,
+      "scored": 653,
+      "correct": 296,
+      "accuracy": 0.45329249617151607,
+      "avg_time": 80.27598774885146,
+      "median_time": 81.02,
+      "avg_proof_accuracy": null,
+      "answer_tag_rate": 0.45329249617151607,
+      "truncated_rate": 0.0,
+      "status": {
+        "completed": 653
+      }
+    },
+    {
+      "dataset": "game24",
+      "model": "game24_8B-DeepSeek-R1-0528-Qwen3-8B",
+      "method": "baseline",
+      "file": "D:\\DATN\\pipeline_outputs\\game24_8B-DeepSeek-R1-0528-Qwen3-8B\\game24_eval_baseline\\game24_8b_baseline_results.json",
+      "total": 653,
+      "scored": 653,
+      "correct": 237,
+      "accuracy": 0.36294027565084225,
+      "avg_time": 101.69061255742726,
+      "median_time": 74.84,
+      "avg_proof_accuracy": null,
+      "answer_tag_rate": 0.9816232771822359,
+      "truncated_rate": 0.022970903522205207,
+      "status": {
+        "completed": 653
+      }
+    },
+    {
+      "dataset": "game24",
+      "model": "game24_8B-DeepSeek-R1-0528-Qwen3-8B",
+      "method": "cot",
+      "file": "D:\\DATN\\pipeline_outputs\\game24_8B-DeepSeek-R1-0528-Qwen3-8B\\game24_eval_COT\\game24_8b_cot_results.json",
+      "total": 653,
+      "scored": 653,
+      "correct": 231,
+      "accuracy": 0.3537519142419602,
+      "avg_time": 101.83514548238898,
+      "median_time": 72.58,
+      "avg_proof_accuracy": null,
+      "answer_tag_rate": 0.9739663093415007,
+      "truncated_rate": 0.026033690658499236,
+      "status": {
+        "completed": 653
+      }
+    },
+    {
+      "dataset": "game24",
+      "model": "game24_8B-DeepSeek-R1-0528-Qwen3-8B",
+      "method": "tot",
+      "file": "D:\\DATN\\pipeline_outputs\\game24_8B-DeepSeek-R1-0528-Qwen3-8B\\game24_eval_ToT\\game24_8b_tot_results.json",
+      "total": 653,
+      "scored": 653,
+      "correct": 159,
+      "accuracy": 0.2434915773353752,
+      "avg_time": 143.04143950995405,
+      "median_time": 145.47,
+      "avg_proof_accuracy": null,
+      "answer_tag_rate": 0.2434915773353752,
+      "truncated_rate": 0.0,
+      "status": {
+        "completed": 653
+      }
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-0528-Qwen3-8B",
+      "method": "baseline",
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-0528-Qwen3-8B\\prontoqa_eval_8b_baseline_cot\\prontoqa_8b_baseline_results.json",
+      "total": 2800,
+      "scored": 2800,
+      "correct": 2727,
+      "accuracy": 0.9739285714285715,
+      "avg_time": 4.488414285714286,
+      "median_time": 4.09,
+      "avg_proof_accuracy": 0.76813375,
+      "answer_tag_rate": null,
+      "truncated_rate": null,
+      "status": {
+        "completed": 2800
+      }
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-0528-Qwen3-8B",
+      "method": "cot",
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-0528-Qwen3-8B\\prontoqa_eval_8b_baseline_cot\\prontoqa_8b_cot_results.json",
+      "total": 2800,
+      "scored": 2800,
+      "correct": 2742,
+      "accuracy": 0.9792857142857143,
+      "avg_time": 14.670957142857143,
+      "median_time": 13.13,
+      "avg_proof_accuracy": 0.6211114642857143,
+      "answer_tag_rate": null,
+      "truncated_rate": null,
+      "status": {
+        "completed": 2800
+      }
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-Distill-Qwen-7B",
+      "method": "baseline",
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-Distill-Qwen-7B\\prontoqa_eval_combined\\prontoqa_7b_baseline_results.json",
+      "total": 2800,
+      "scored": 2800,
+      "correct": 2485,
+      "accuracy": 0.8875,
+      "avg_time": 4.0395392857142856,
+      "median_time": 3.59,
+      "avg_proof_accuracy": 0.7469698928571429,
+      "answer_tag_rate": null,
+      "truncated_rate": null,
+      "status": {
+        "completed": 2800
+      }
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-Distill-Qwen-7B",
+      "method": "cot",
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-Distill-Qwen-7B\\prontoqa_eval_combined\\prontoqa_7b_cot_results.json",
+      "total": 2800,
+      "scored": 2800,
+      "correct": 2705,
+      "accuracy": 0.9660714285714286,
+      "avg_time": 11.886646428571428,
+      "median_time": 10.035,
+      "avg_proof_accuracy": 0.8399546428571428,
+      "answer_tag_rate": null,
+      "truncated_rate": null,
+      "status": {
+        "completed": 2800
+      }
+    }
+  ],
+  "groups": [
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-0528-Qwen3-8B",
+      "method": "baseline",
+      "group_type": "category",
+      "group": "baseline",
+      "total": 1000,
+      "correct": 990,
+      "accuracy": 0.99,
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-0528-Qwen3-8B\\prontoqa_eval_8b_baseline_cot\\prontoqa_8b_baseline_results.json"
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-0528-Qwen3-8B",
+      "method": "baseline",
+      "group_type": "category",
+      "group": "deep_logic",
+      "total": 300,
+      "correct": 286,
+      "accuracy": 0.9533333333333334,
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-0528-Qwen3-8B\\prontoqa_eval_8b_baseline_cot\\prontoqa_8b_baseline_results.json"
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-0528-Qwen3-8B",
+      "method": "baseline",
+      "group_type": "category",
+      "group": "robustness",
+      "total": 1500,
+      "correct": 1451,
+      "accuracy": 0.9673333333333334,
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-0528-Qwen3-8B\\prontoqa_eval_8b_baseline_cot\\prontoqa_8b_baseline_results.json"
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-0528-Qwen3-8B",
+      "method": "cot",
+      "group_type": "category",
+      "group": "baseline",
+      "total": 1000,
+      "correct": 988,
+      "accuracy": 0.988,
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-0528-Qwen3-8B\\prontoqa_eval_8b_baseline_cot\\prontoqa_8b_cot_results.json"
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-0528-Qwen3-8B",
+      "method": "cot",
+      "group_type": "category",
+      "group": "deep_logic",
+      "total": 300,
+      "correct": 292,
+      "accuracy": 0.9733333333333334,
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-0528-Qwen3-8B\\prontoqa_eval_8b_baseline_cot\\prontoqa_8b_cot_results.json"
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-0528-Qwen3-8B",
+      "method": "cot",
+      "group_type": "category",
+      "group": "robustness",
+      "total": 1500,
+      "correct": 1462,
+      "accuracy": 0.9746666666666667,
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-0528-Qwen3-8B\\prontoqa_eval_8b_baseline_cot\\prontoqa_8b_cot_results.json"
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-Distill-Qwen-7B",
+      "method": "baseline",
+      "group_type": "category",
+      "group": "baseline",
+      "total": 1000,
+      "correct": 875,
+      "accuracy": 0.875,
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-Distill-Qwen-7B\\prontoqa_eval_combined\\prontoqa_7b_baseline_results.json"
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-Distill-Qwen-7B",
+      "method": "baseline",
+      "group_type": "category",
+      "group": "deep_logic",
+      "total": 300,
+      "correct": 269,
+      "accuracy": 0.8966666666666666,
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-Distill-Qwen-7B\\prontoqa_eval_combined\\prontoqa_7b_baseline_results.json"
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-Distill-Qwen-7B",
+      "method": "baseline",
+      "group_type": "category",
+      "group": "robustness",
+      "total": 1500,
+      "correct": 1341,
+      "accuracy": 0.894,
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-Distill-Qwen-7B\\prontoqa_eval_combined\\prontoqa_7b_baseline_results.json"
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-Distill-Qwen-7B",
+      "method": "cot",
+      "group_type": "category",
+      "group": "baseline",
+      "total": 1000,
+      "correct": 981,
+      "accuracy": 0.981,
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-Distill-Qwen-7B\\prontoqa_eval_combined\\prontoqa_7b_cot_results.json"
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-Distill-Qwen-7B",
+      "method": "cot",
+      "group_type": "category",
+      "group": "deep_logic",
+      "total": 300,
+      "correct": 278,
+      "accuracy": 0.9266666666666666,
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-Distill-Qwen-7B\\prontoqa_eval_combined\\prontoqa_7b_cot_results.json"
+    },
+    {
+      "dataset": "prontoqa",
+      "model": "prontoqa-DeepSeek-R1-Distill-Qwen-7B",
+      "method": "cot",
+      "group_type": "category",
+      "group": "robustness",
+      "total": 1500,
+      "correct": 1446,
+      "accuracy": 0.964,
+      "file": "D:\\DATN\\pipeline_outputs\\prontoqa-DeepSeek-R1-Distill-Qwen-7B\\prontoqa_eval_combined\\prontoqa_7b_cot_results.json"
+    }
+  ]
+}

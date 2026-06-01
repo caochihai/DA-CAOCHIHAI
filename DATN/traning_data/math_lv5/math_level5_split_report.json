@@ -1,0 +1,37 @@
+{
+  "source": "D:\\DATN\\traning_data\\math_lv5\\math_level5_3k_samples.jsonl",
+  "total_rows": 3628,
+  "train_out": "D:\\DATN\\traning_data\\math_lv5\\math_level5_train.jsonl",
+  "dev_out": "D:\\DATN\\traning_data\\math_lv5\\math_level5_dev_300.jsonl",
+  "train_rows": 3328,
+  "dev_rows": 300,
+  "random_state": 42,
+  "stratify_by": "type",
+  "source_type_distribution": {
+    "Algebra": 743,
+    "Counting & Probability": 399,
+    "Geometry": 553,
+    "Intermediate Algebra": 709,
+    "Number Theory": 467,
+    "Prealgebra": 445,
+    "Precalculus": 312
+  },
+  "train_type_distribution": {
+    "Intermediate Algebra": 650,
+    "Geometry": 507,
+    "Algebra": 682,
+    "Counting & Probability": 366,
+    "Prealgebra": 408,
+    "Precalculus": 286,
+    "Number Theory": 429
+  },
+  "dev_type_distribution": {
+    "Algebra": 61,
+    "Counting & Probability": 33,
+    "Intermediate Algebra": 59,
+    "Geometry": 46,
+    "Precalculus": 26,
+    "Number Theory": 38,
+    "Prealgebra": 37
+  }
+}

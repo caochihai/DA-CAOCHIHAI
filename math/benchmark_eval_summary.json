@@ -1,0 +1,95 @@
+{
+  "model": {
+    "name": "qwen3-1.7b-dpo",
+    "base_model": "Makrrr/Qwen3-1.7B-GSM8K-GRPO-verl",
+    "checkpoint_dir": "/root/qwen3-1.7b-dpo/final"
+  },
+  "summary": {
+    "total_benchmark_samples": 1859,
+    "benchmarks": 3,
+    "notes": [
+      "GSM8K and MATH-500 accuracy values were provided by the user.",
+      "AMC23 is included as a test benchmark, but accuracy is not filled because no evaluation result was provided yet."
+    ]
+  },
+  "benchmarks_detail": [
+    {
+      "name": "GSM8K Test Set",
+      "dataset_id": "openai/gsm8k",
+      "split": "test",
+      "sample_count": 1319,
+      "domain": "grade-school math word problems",
+      "description_vi": "1.319 bai toan do cap tieu hoc-THCS",
+      "reported_accuracy": {
+        "accuracy_percent": 77.2,
+        "accuracy_fraction": 0.772,
+        "base_model_accuracy_percent": 20.0,
+        "improvement_percentage_points": 57.0
+      },
+      "source": {
+        "primary_url": "https://www.tensorflow.org/datasets/catalog/gsm8k",
+        "hf_url": "https://huggingface.co/datasets/openai/gsm8k",
+        "evidence": "TensorFlow Datasets lists the GSM8K test split as 1,319 examples."
+      }
+    },
+    {
+      "name": "MATH-500",
+      "dataset_id": "HuggingFaceH4/MATH-500",
+      "split": "test",
+      "sample_count": 500,
+      "domain": "high-school competition math",
+      "description_vi": "500 bai toan thi dau cap THPT",
+      "reported_accuracy": {
+        "accuracy_percent": 55.2,
+        "accuracy_fraction": 0.552,
+        "correct_estimate": 276,
+        "total": 500
+      },
+      "source": {
+        "primary_url": "https://huggingface.co/datasets/HuggingFaceH4/MATH-500",
+        "evidence": "The Hugging Face dataset card lists MATH-500 as a 500-problem subset from the MATH benchmark."
+      }
+    },
+    {
+      "name": "AMC23",
+      "dataset_id": "math-ai/amc23",
+      "split": "test",
+      "sample_count": 40,
+      "domain": "AMC 2023 competition math",
+      "description_vi": "Tap test AMC 2023",
+      "reported_accuracy": {
+        "accuracy_percent": null,
+        "accuracy_fraction": null,
+        "correct": null,
+        "total": 40
+      },
+      "source": {
+        "primary_url": "https://huggingface.co/datasets/math-ai/amc23",
+        "collection_url": "https://huggingface.co/collections/math-ai/evals",
+        "evidence": "The math-ai eval collection lists math-ai/amc23 with 40 examples; the dataset README defines a test split."
+      }
+    }
+  ],
+  "source_references": [
+    {
+      "name": "GSM8K TensorFlow Datasets catalog",
+      "url": "https://www.tensorflow.org/datasets/catalog/gsm8k"
+    },
+    {
+      "name": "GSM8K Hugging Face dataset",
+      "url": "https://huggingface.co/datasets/openai/gsm8k"
+    },
+    {
+      "name": "MATH-500 Hugging Face dataset",
+      "url": "https://huggingface.co/datasets/HuggingFaceH4/MATH-500"
+    },
+    {
+      "name": "AMC23 Hugging Face dataset",
+      "url": "https://huggingface.co/datasets/math-ai/amc23"
+    },
+    {
+      "name": "math-ai eval collection",
+      "url": "https://huggingface.co/collections/math-ai/evals"
+    }
+  ]
+}

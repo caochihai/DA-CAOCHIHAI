@@ -1,0 +1,139 @@
+# ================================================================
+# Local Secrets
+# ================================================================
+.env
+.env.*
+!.env.example
+
+# ================================================================
+# Python
+# ================================================================
+__pycache__/
+*.py[cod]
+*.pyc.*
+*$py.class
+.python-version
+
+.venv/
+venv/
+env/
+ENV/
+**/.venv/
+**/venv/
+
+pip-wheel-metadata/
+*.egg-info/
+.eggs/
+build/
+dist/
+site/
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+.jupyter_runtime/
+DATN/.jupyter_runtime/
+
+# ================================================================
+# Node / Vite / React
+# ================================================================
+node_modules/
+DEMO/node_modules/
+DEMO/dist/
+DEMO/dist-ssr/
+*.tsbuildinfo
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ================================================================
+# Logs and Runtime Files
+# ================================================================
+logs/
+*.log
+*.err.log
+*.out
+*.pid
+*.tmp
+*.temp
+
+# ================================================================
+# Large Model and Training Artifacts
+# ================================================================
+checkpoints/
+checkpoint*/
+*_checkpoints/
+*_backup/
+wandb/
+runs/
+lightning_logs/
+
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.gguf
+*.onnx
+*.h5
+*.hdf5
+
+DEMO/backend/llama.cpp/
+DEMO/backend/llama-*/
+DEMO/backend/*.gguf
+
+# ================================================================
+# Generated Outputs, Datasets, and Archives
+# ================================================================
+DATN/pipeline_outputs/
+DATN/results/
+DATN/result_train/
+DATN/math_result/
+DATN/dataset/
+DATN/traning_data/**/data/
+DATN/traning_data/**/raw_data/
+DATN/traning_data/**/running/
+DATN/traning_data/output/
+DATN/traning_data/**/*.jsonl
+DATN/traning_data/**/*.csv
+
+math/output/
+math/result/
+math/math_data/
+math/full_dpo_backup/
+math/full_dpo_backup_resume_*/
+math/kaggle_unprocessed_shards_*/
+math/dapo_math_cleaned.json
+math/merged_math_benchmarks.json
+math/dapo_math_visualizations/
+
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# ================================================================
+# OS and Editor Files
+# ================================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

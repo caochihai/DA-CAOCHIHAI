@@ -1,0 +1,133 @@
+{
+  "paths": {
+    "train": "D:\\DATN\\traning_data\\game24\\stage2_train_3k.jsonl",
+    "dev": "D:\\DATN\\traning_data\\game24\\stage2_dev_300.jsonl",
+    "test": "D:\\DATN\\traning_data\\game24\\stage2_test_300.jsonl",
+    "output_dir": "D:\\DATN\\analysis\\game24_rl_dataset_analysis"
+  },
+  "counts": {
+    "train": 3000,
+    "dev": 300,
+    "test": 300,
+    "total": 3600
+  },
+  "schema_missing": {
+    "prompt": 0,
+    "numbers": 0,
+    "reference_output": 0,
+    "reference_expr": 0,
+    "canonical_expr": 0,
+    "puzzle_key": 0,
+    "difficulty": 0,
+    "difficulty_score": 0,
+    "solution_count": 0,
+    "failed_trace_count": 0,
+    "reward_spec": 0
+  },
+  "validation": {
+    "total": 3600,
+    "has_expr_rate": 1.0,
+    "expr_equals_24_rate": 1.0,
+    "uses_right_numbers_rate": 0.9972222222222222,
+    "expr_valid_rate": 0.9972222222222222,
+    "invalid_count": 10
+  },
+  "duplicates": {
+    "duplicate_puzzle_rows": 2938,
+    "duplicate_canonical_expr_rows": 1118,
+    "unique_puzzles": 662,
+    "unique_canonical_expr": 2482
+  },
+  "leakage": [
+    {
+      "split": "dev",
+      "puzzle_overlap": 0,
+      "canonical_expr_overlap": 0
+    },
+    {
+      "split": "test",
+      "puzzle_overlap": 0,
+      "canonical_expr_overlap": 0
+    }
+  ],
+  "stats": {
+    "difficulty_score": {
+      "count": 3600,
+      "min": 1.8,
+      "max": 6.22,
+      "mean": 2.745,
+      "median": 2.21
+    },
+    "solution_count": {
+      "count": 3600,
+      "min": 1.0,
+      "max": 24.0,
+      "mean": 6.858333333333333,
+      "median": 6.0
+    },
+    "failed_trace_count": {
+      "count": 3600,
+      "min": 564.0,
+      "max": 1365.0,
+      "mean": 1004.3861111111111,
+      "median": 1011.0
+    },
+    "prompt_chars": {
+      "count": 3600,
+      "min": 133.0,
+      "max": 137.0,
+      "mean": 134.195,
+      "median": 134.0
+    },
+    "reference_chars": {
+      "count": 3600,
+      "min": 148.0,
+      "max": 215.0,
+      "mean": 157.33972222222224,
+      "median": 157.0
+    },
+    "thought_steps": {
+      "count": 3600,
+      "min": 3.0,
+      "max": 3.0,
+      "mean": 3.0,
+      "median": 3.0
+    }
+  },
+  "stage2_generation_report": {
+    "raw_correct_rows": 31151,
+    "valid_correct_traces": 31151,
+    "raw_failed_rows_metadata": 733537,
+    "exact_trace_duplicates_removed": 17464,
+    "canonical_duplicates_removed": 10547,
+    "canonical_supplement_added": 1860,
+    "clean_pool": 5000,
+    "train_samples": 3000,
+    "dev_samples": 300,
+    "train_unique_puzzles": 624,
+    "dev_unique_puzzles": 38,
+    "train_difficulty": {
+      "medium": 1200,
+      "hard": 900,
+      "easy": 600,
+      "very_hard": 300
+    },
+    "dev_difficulty": {
+      "medium": 102,
+      "hard": 98,
+      "easy": 60,
+      "very_hard": 40
+    },
+    "train_source": {
+      "CoT": 1557,
+      "BFS": 1404,
+      "MCTS": 39
+    },
+    "dev_source": {
+      "CoT": 179,
+      "BFS": 121
+    },
+    "train_out": "D:\\DATN\\traning_data\\game24\\stage2_train_3k.jsonl",
+    "dev_out": "D:\\DATN\\traning_data\\game24\\stage2_dev_300.jsonl"
+  }
+}

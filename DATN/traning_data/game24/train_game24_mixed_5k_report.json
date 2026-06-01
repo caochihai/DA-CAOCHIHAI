@@ -1,0 +1,21 @@
+{
+  "input_train_jsonl": "D:\\DATN\\traning_data\\game24\\train_game24_mixed_7k.jsonl",
+  "output_train_jsonl": "D:\\DATN\\traning_data\\game24\\train_game24_mixed_5k.jsonl",
+  "raw_records": 7105,
+  "valid_records": 7105,
+  "invalid_removed": 0,
+  "exact_trace_duplicates_removed": 0,
+  "canonical_duplicates_removed": 4900,
+  "canonical_supplement_added": 2795,
+  "final_samples": 5000,
+  "difficulty_distribution": {
+    "medium": 1799,
+    "hard": 1451,
+    "easy": 1278,
+    "very_hard": 472
+  },
+  "source_distribution": {
+    "Search": 3179,
+    "CoT": 1821
+  }
+}

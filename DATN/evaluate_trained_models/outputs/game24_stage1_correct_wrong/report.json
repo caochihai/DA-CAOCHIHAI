@@ -1,0 +1,16 @@
+{
+  "input": "D:\\DATN\\traning_data\\game24\\stage1_train_3k.jsonl",
+  "note": "Synthetic wrong examples are for verifier/reward debugging, not model evaluation.",
+  "raw_records": 3000,
+  "correct_exported": 1500,
+  "synthetic_wrong_exported": 1500,
+  "mixed_exported": 3000,
+  "verification_counts": {
+    "ok": 3000
+  },
+  "outputs": {
+    "correct": "D:\\DATN\\evaluate_trained_models\\outputs\\game24_stage1_correct_wrong\\correct_examples.jsonl",
+    "synthetic_wrong": "D:\\DATN\\evaluate_trained_models\\outputs\\game24_stage1_correct_wrong\\synthetic_wrong_examples.jsonl",
+    "mixed": "D:\\DATN\\evaluate_trained_models\\outputs\\game24_stage1_correct_wrong\\mixed_correct_wrong.jsonl"
+  }
+}
