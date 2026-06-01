@@ -1,107 +1,130 @@
-# 🧮 Math Master - AI Math Tutor
+# Math Studio
 
-A math-focused chat app built with React + TypeScript. It renders LaTeX equations, supports math problem solving in a GMS8K style, and connects easily to a Llama.cpp backend.
+Math Studio is a math-focused chat interface built with React, TypeScript, and Vite. It is designed to connect to a local or remote reasoning model, stream responses, render mathematical content, and provide a clean user-facing demo for the thesis project.
 
-## 🚀 Features
+The app works well as the presentation layer for local LLM experiments: it can talk to an OpenAI-compatible server, a llama.cpp server, or a simple custom `/api/chat` backend.
 
-- 💬 Modern chat UI inspired by ChatGPT
-- 📱 Responsive design for desktop and mobile
-- 💾 Conversation history saved in localStorage
-- ✨ Typing indicator when waiting for responses
-- 🎨 Clean interface with plain CSS
-- 🔌 Simple API integration with any backend
+## Features
 
-## 📋 Requirements
+- Modern chat interface for math and reasoning tasks.
+- Streaming assistant responses with thinking/reasoning support.
+- Conversation history saved in `localStorage`.
+- Automatic conversation titles from the first user message.
+- Responsive layout for desktop and mobile.
+- Math-friendly rendering through MathJax.
+- Flexible API client with multiple backend fallbacks.
 
-- Node.js 16+
+## Requirements
+
+- Node.js 16 or newer
 - npm or yarn
+- A backend model server, if you want live model responses
 
-## 🛠️ Install
-
-1. Clone or download this project
-2. Install dependencies:
+## Install
 
 ```bash
 npm install
 ```
 
-## 🚀 Run the app
+## Run The App
 
-**Development mode:**
+Development mode:
+
 ```bash
 npm run dev
 ```
 
-The app will open at `http://localhost:5173`
+The app usually opens at:
 
-**Build for production:**
+```text
+http://localhost:5173
+```
+
+Build for production:
+
 ```bash
 npm run build
 npm run preview
 ```
 
-## ⚙️ API Configuration
+## API Configuration
 
-By default, the app calls `http://localhost:5000/api/chat`.
+By default, the frontend uses:
 
-If your backend is running on port `8080`, set the frontend API URL to:
+```text
+http://localhost:8080
+```
+
+You can override it with `VITE_API_URL`:
 
 ```bash
-# Windows (cmd)
+# Windows cmd
 set VITE_API_URL=http://localhost:8080
 
-# Windows (PowerShell)
+# Windows PowerShell
 $env:VITE_API_URL="http://localhost:8080"
 
-# Linux/Mac
+# Linux/macOS
 export VITE_API_URL=http://localhost:8080
 
 npm run dev
 ```
 
-### Run the full project on Windows
+The API client tries these endpoint styles in order:
 
-From the project root, double-click or execute:
+```text
+POST /v1/chat/completions
+POST /completion
+POST /api/chat
+```
+
+This makes the demo compatible with OpenAI-style vLLM servers, llama.cpp completion servers, and lightweight custom backends.
+
+## Run Frontend And Backend On Windows
+
+From the `DEMO/` folder, run:
 
 ```cmd
 run-all.bat
 ```
 
-This will open two command windows:
-- backend server on `http://localhost:8080`
-- frontend dev app with `VITE_API_URL=http://localhost:8080`
+This starts:
 
+- a backend server on `http://localhost:8080`,
+- the Vite frontend with `VITE_API_URL=http://localhost:8080`.
 
-For example, using your local Llama server:
+Example llama.cpp server command:
 
 ```powershell
 D:\DEMO\backend\llama-b9354-bin-win-cpu-x64\llama-server.exe -m D:\DEMO\backend\models\qwen3-gsm8k-q4.gguf -c 5120 --port 8080
 ```
 
-The frontend will send requests to `http://localhost:8080/api/chat`.
+## Simple `/api/chat` Backend Contract
 
-## 📡 API Endpoint Format
+If you build your own backend, expose:
 
-Backend should expose:
-
-```
+```text
 POST /api/chat
 Content-Type: application/json
-
-{
-  "message": "Hello"
-}
 ```
 
-**Response format:**
+Request body:
 
 ```json
 {
-  "response": "Hello! I am your AI math tutor."
+  "message": "Solve 12 + 30"
 }
 ```
 
-**Error format:**
+Response body:
+
+```json
+{
+  "response": "12 + 30 = 42"
+}
+```
+
+Error body:
 
 ```json
 {
@@ -109,51 +132,56 @@ Content-Type: application/json
 }
 ```
 
-## 📁 Project Structure
+## Project Structure
 
-```
+```text
 src/
-├── components/           # React components
-│   ├── ChatArea.tsx       # Message display area
-│   ├── ChatInput.tsx      # Input form
-│   ├── ChatMessage.tsx    # Single message bubble
-│   ├── Sidebar.tsx        # Conversation list
-│   └── Welcome.tsx        # Welcome screen
-├── styles/                # CSS files
-│   ├── ChatArea.css
-│   ├── ChatInput.css
-│   ├── ChatMessage.css
-│   ├── Sidebar.css
-│   └── Welcome.css
-├── types/                 # TypeScript types
-│   └── index.ts
-├── utils/                 # Utility functions
-│   └── api.ts             # API client
-├── config/                # App config
-│   └── mathConfig.ts      # Math prompt config
-├── App.tsx                # Main app component
-├── App.css                # App styles
-├── main.tsx               # Entry point
-└── index.css              # Global styles
+|-- components/           # React UI components
+|   |-- ChatArea.tsx      # Message display area
+|   |-- ChatInput.tsx     # User input form
+|   |-- ChatMessage.tsx   # Individual message bubble
+|   |-- Sidebar.tsx       # Conversation list
+|   `-- Welcome.tsx       # Empty-state welcome view
+|-- styles/               # Component CSS files
+|   |-- ChatArea.css
+|   |-- ChatInput.css
+|   |-- ChatMessage.css
+|   |-- Sidebar.css
+|   `-- Welcome.css
+|-- types/                # TypeScript types
+|   `-- index.ts
+|-- utils/                # API and response parsing utilities
+|   |-- api.ts
+|   `-- modelResponse.ts
+|-- config/               # App configuration
+|   `-- mathConfig.ts
+|-- App.tsx
+|-- App.css
+|-- main.tsx
+`-- index.css
 ```
 
-## 🔄 Workflow
+## Workflow
 
-1. User types a math question in `ChatInput`
-2. The question is added to the conversation
-3. The app calls the backend via `chatApi.sendMessage(message)`
-4. The response is added to the conversation
-5. The chat is displayed in `ChatArea`
-6. History is saved to localStorage
+1. The user sends a math or reasoning question.
+2. The app creates or updates the active conversation.
+3. `chatApi.sendMessageStream` sends the prompt to the configured backend.
+4. Streaming chunks are parsed into visible answer text and optional thinking text.
+5. The final response is saved into the conversation history.
 
-## 🛠️ Backend with Llama.cpp
+## Scripts
 
-To integrate with Llama.cpp, run a backend server with a POST `/api/chat` endpoint. The app sends a JSON body with `message` and expects a JSON response containing `response`.
+```bash
+npm run dev      # Start Vite development server
+npm run build    # Type-check and build production assets
+npm run preview  # Preview the production build
+npm run lint     # Run ESLint on TypeScript/React source files
+```
 
-## 📝 License
+## Notes
 
-MIT
+- Runtime configuration can be copied from `../.env.example` or `DEMO/.env.example`.
+- Do not commit real `.env` files or local model weights.
+- Large local model files such as `.gguf`, `.bin`, and `.safetensors` should stay outside Git.
 
-## 👨‍💻 Author
-
-Generated by GitHub Copilot
+Math Studio is intentionally simple on the outside and flexible underneath, which makes it a good demo surface for the reasoning experiments in this repository.

@@ -1,35 +1,35 @@
-# Evaluate trained reasoning models
+# Evaluate Trained Reasoning Models
 
-Folder này dùng để load các model đã huấn luyện LoRA/merged và đánh giá trên benchmark ngoài.
+This folder contains scripts for loading fine-tuned LoRA or merged reasoning models and evaluating them on external benchmarks. It is designed as a clean verification layer after training, so model quality can be checked with reproducible reports instead of manual inspection only.
 
-## 1. ProntoQA với model ProofWriter
+## 1. ProntoQA With The ProofWriter Model
 
-Mặc định script dùng model merged:
+The default script uses the merged model:
 
 ```text
 hai1710/Deepseek-Distill-7B-ProofWriter-sft
 ```
 
-Chạy thử 20 mẫu:
+Run a quick 20-sample smoke test:
 
 ```powershell
 python evaluate_trained_models/evaluate_prontoqa.py --limit 20 --batch-size 16
 ```
 
-Chạy toàn bộ benchmark:
+Run the full benchmark:
 
 ```powershell
 python evaluate_trained_models/evaluate_prontoqa.py --batch-size 16
 ```
 
-Kết quả được lưu tại:
+Results are saved to:
 
 ```text
-D:\DATN\evaluate_trained_models\outputs\prontoqa\predictions.jsonl
-D:\DATN\evaluate_trained_models\outputs\prontoqa\report.json
+D:\DATN\evaluate_trained_models\outputs\prontoqa_test\predictions.jsonl
+D:\DATN\evaluate_trained_models\outputs\prontoqa_test\report.json
 ```
 
-Nếu muốn dùng base model + LoRA adapter thay vì model merged:
+To evaluate a base model with a LoRA adapter instead of a merged model:
 
 ```powershell
 python evaluate_trained_models/evaluate_prontoqa.py `
@@ -37,47 +37,63 @@ python evaluate_trained_models/evaluate_prontoqa.py `
   --adapter hai1710/Deepseek-Distill-7B-ProofWriter-sft-lora
 ```
 
-## 2. Game24 với model GRPO
+## 2. Game24 With The GRPO Model
 
-Mặc định script dùng:
+The default script uses:
 
 ```text
 base model : deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
 adapter    : hai1710/Deepseek-Distill-7B-Game24-GRPO-lora
 ```
 
-Chạy thử 20 mẫu:
+Run a quick 20-sample smoke test:
 
 ```powershell
 python evaluate_trained_models/evaluate_game24.py --limit 20 --batch-size 32
 ```
 
-Chạy toàn bộ benchmark:
+Run the full benchmark:
 
 ```powershell
 python evaluate_trained_models/evaluate_game24.py --batch-size 32
 ```
 
-Kết quả được lưu tại:
+Results are saved to:
 
 ```text
 D:\DATN\evaluate_trained_models\outputs\game24\predictions.jsonl
 D:\DATN\evaluate_trained_models\outputs\game24\report.json
 ```
 
-## 3. Ghi chú
+## 3. Useful Options
 
-- Script tự đọc Hugging Face token từ biến môi trường hoặc file `.env`.
-- Mặc định load 4-bit để tiết kiệm VRAM.
-- Nếu muốn load BF16 không quantize:
+Use a custom benchmark file:
+
+```powershell
+python evaluate_trained_models/evaluate_prontoqa.py --data D:\path\to\prontoqa.json
+python evaluate_trained_models/evaluate_game24.py --data D:\path\to\game24.csv
+```
+
+Use a custom output directory:
+
+```powershell
+python evaluate_trained_models/evaluate_game24.py --output-dir D:\DATN\evaluate_trained_models\outputs\game24_custom
+```
+
+Load BF16/full precision instead of the default 4-bit mode:
 
 ```powershell
 python evaluate_trained_models/evaluate_game24.py --no-4bit
 ```
 
-- Với Game24, script tự kiểm tra biểu thức bằng AST an toàn:
-  - biểu thức parse được,
-  - dùng đúng 4 số,
-  - giá trị bằng 24.
+## 4. Notes
 
-- Với ProntoQA, script lấy nhãn cuối từ `<answer>...</answer>` hoặc từ văn bản sinh ra, rồi so sánh với nhãn `True/False/Unknown`.
+- Scripts read the Hugging Face token from environment variables or from `.env`.
+- The default loading mode uses 4-bit quantization to reduce VRAM usage.
+- Game24 answers are checked with a safe AST-based verifier:
+  - the expression must parse successfully,
+  - it must use the four given numbers exactly once,
+  - it must evaluate exactly to 24.
+- ProntoQA extracts the final label from `<answer>...</answer>` or from the generated text, then compares it against `True`, `False`, or `Unknown`.
+
+This folder is small but important: it gives the trained models a fair, repeatable final exam.
